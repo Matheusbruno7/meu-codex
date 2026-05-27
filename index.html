@@ -371,6 +371,57 @@
         #autocomplete-menu { position: absolute; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: var(--radius-smart); list-style: none; padding: 4px; display: none; z-index: 200; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5); min-width: 180px; }
         #autocomplete-menu li { padding: 6px 10px; font-size: 13px; color: var(--text-secondary); cursor: pointer; border-radius: 4px; }
         #autocomplete-menu li:hover, #autocomplete-menu li.selecionado { background: rgba(255, 255, 255, 0.05); color: #fff; }
+        /* --- BOTÃO MENU MOBILE --- */
+        .btn-menu-mobile {
+            display: none; /* Escondido no PC */
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 6px 12px;
+            border-radius: var(--radius-smart);
+            font-size: 14px;
+            cursor: pointer;
+            margin-right: 12px;
+        }
+
+        /* ==========================================
+           RESPONSIVIDADE: CELULARES E TELAS PEQUENAS
+           ========================================== */
+        @media (max-width: 768px) {
+            /* 1. Mostra o botão do menu Hambúrguer */
+            .btn-menu-mobile { display: block; }
+            
+            /* 2. Transforma o Sidebar num painel flutuante recolhível */
+            #sidebar {
+                position: absolute;
+                left: -300px; /* Fica fora da tela por padrão */
+                height: 100%;
+                z-index: 200;
+                transition: left 0.3s ease;
+                box-shadow: 10px 0 25px rgba(0,0,0,0.8);
+            }
+            #sidebar.menu-aberto {
+                left: 0; /* Desliza para dentro da tela quando ativado */
+            }
+
+            /* 3. Ajusta o Editor para 100% do espaço */
+            #editor-container {
+                padding: 20px 24px;
+            }
+
+            /* 4. Esconde o texto do botão do Gráfico para poupar espaço */
+            .btn-toggle-grafico span { display: none; }
+            .btn-toggle-grafico { padding: 8px 12px; }
+
+            /* 5. Faz a Rede Neural ocupar a tela toda quando aberta no celular */
+            #grafico-wrapper.aberto {
+                position: absolute;
+                right: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 150;
+            }
+        }
     </style>
 </head>
 <body>
